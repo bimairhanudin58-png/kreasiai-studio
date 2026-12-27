@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#10101a" />
-  <meta name="description" content="KreasiAI Studio — ruang kreatif untuk merancang video dengan AI." />
+  <meta name="description" content="KreasiAI Studio — rancang naskah, storyboard, prompt visual, dan voice-over video." />
   <title>KreasiAI Studio — AI Video Creator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,116 +14,78 @@
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#" aria-label="KreasiAI Studio beranda">
-        <span class="brand-mark">✦</span>
-        <span>KreasiAI <b>Studio</b></span>
-      </a>
+      <a class="brand" href="#" aria-label="KreasiAI Studio beranda"><span class="brand-mark">✦</span><span>KreasiAI <b>Studio</b></span></a>
       <div class="workspace-label">WORKSPACE</div>
       <nav class="main-nav" aria-label="Navigasi utama">
         <a class="nav-item active" href="#beranda"><span>⌂</span> Beranda</a>
-        <a class="nav-item" href="#buat-video"><span>✧</span> Buat video</a>
+        <a class="nav-item" href="#buat-video"><span>✧</span> Studio kreatif</a>
+        <a class="nav-item" href="#hasil"><span>▤</span> Hasil & storyboard</a>
         <a class="nav-item" href="#template"><span>▦</span> Template</a>
-        <a class="nav-item" href="#proyek"><span>▤</span> Proyek saya</a>
       </nav>
       <div class="sidebar-bottom">
-        <div class="plan-card">
-          <span class="plan-icon">✦</span>
-          <strong>Paket Gratis</strong>
-          <p>Mulai berkreasi tanpa biaya.</p>
-          <div class="plan-meter"><i></i></div>
-          <small>Workspace demo</small>
-        </div>
-        <a class="nav-item" href="#bantuan"><span>?</span> Pusat bantuan</a>
+        <div class="plan-card"><span class="plan-icon">✦</span><strong>Paket Gratis</strong><p>Ruang untuk mulai berkreasi.</p><div class="plan-meter"><i></i></div><small>Prototype lokal</small></div>
+        <a class="nav-item" href="#roadmap"><span>?</span> Tentang & roadmap</a>
       </div>
     </aside>
 
     <main class="main-content" id="beranda">
       <header class="topbar">
         <button class="icon-button mobile-menu" id="menuToggle" aria-label="Buka menu">☰</button>
-        <div class="breadcrumb">Workspace <span>/</span> <b>Beranda</b></div>
-        <div class="top-actions">
-          <span class="status-pill"><i></i> Semua sistem siap</span>
-          <div class="avatar" aria-label="Profil pengguna">K</div>
-        </div>
+        <div class="breadcrumb">Workspace <span>/</span> <b>Studio kreatif</b></div>
+        <div class="top-actions"><span class="status-pill"><i></i> Prototype aktif</span><div class="avatar" aria-label="Profil pengguna">K</div></div>
       </header>
 
       <section class="welcome-section">
         <div class="welcome-copy">
           <div class="eyebrow"><span>✦</span> AI VIDEO CREATOR</div>
-          <h1>Ubah ide jadi video<br><em>yang luar biasa.</em></h1>
-          <p>Mulai dari satu ide sederhana. Rancang cerita, susun adegan, dan siapkan video dalam satu ruang kreatif.</p>
-          <a class="primary-button" href="#buat-video">＋ Buat video baru <span>→</span></a>
+          <h1>Dari ide sederhana,<br><em>jadi cerita istimewa.</em></h1>
+          <p>Rancang naskah, pecah cerita menjadi adegan, siapkan prompt visual, dan susun voice-over dalam satu workspace.</p>
+          <a class="primary-button" href="#buat-video">＋ Mulai proyek <span>→</span></a>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-          <div class="hero-glow"></div>
-          <div class="floating-card card-top"><span>✦</span> AI Storytelling</div>
-          <div class="play-tile"><div class="play-symbol">▶</div><span>CREATE<br>YOUR STORY</span></div>
-          <div class="floating-card card-bottom"><span class="spark">✧</span> Kreativitas tanpa batas</div>
-        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-glow"></div><div class="play-tile"><div class="play-symbol">▶</div><span>CREATE<br>YOUR STORY</span></div><div class="floating-card card-top"><span>✦</span> AI Storytelling</div><div class="floating-card card-bottom"><span class="spark">✧</span> Kreativitas tanpa batas</div></div>
       </section>
 
       <section class="creator-panel" id="buat-video">
-        <div class="section-heading">
-          <div><div class="eyebrow">MULAI BERKREASI</div><h2>Ceritakan ide videomu</h2></div>
-          <span class="step-label">LANGKAH 01 <b>—</b> 03</span>
-        </div>
+        <div class="section-heading"><div><div class="eyebrow">LANGKAH 01 · IDE</div><h2>Bangun konsep videomu</h2></div><span class="step-label">IDE <b>→</b> CERITA <b>→</b> ADEGAN</span></div>
         <form id="videoForm">
-          <label for="idea">Ide atau topik video</label>
-          <textarea id="idea" rows="3" placeholder="Contoh: Kisah kerajaan Majapahit, dari awal berdiri hingga masa kejayaannya..." required></textarea>
+          <label for="idea">Topik atau ide video</label>
+          <textarea id="idea" rows="3" placeholder="Contoh: Kisah kerajaan Majapahit dari awal berdiri hingga masa kejayaannya..." required></textarea>
           <div class="form-grid">
-            <div class="field">
-              <label for="style">Gaya visual</label>
-              <select id="style">
-                <option value="3D Cartoon">3D Cartoon</option>
-                <option value="Anime">Anime</option>
-                <option value="Realistis">Realistis</option>
-                <option value="Doodle">Doodle</option>
-                <option value="Cinematic">Cinematic</option>
-                <option value="Motion Graphics">Motion Graphics</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="ratio">Rasio video</label>
-              <select id="ratio">
-                <option value="16:9">16:9 — YouTube</option>
-                <option value="9:16">9:16 — Reels / TikTok</option>
-                <option value="1:1">1:1 — Instagram</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="duration">Durasi</label>
-              <select id="duration">
-                <option value="30 detik">30 detik</option>
-                <option value="1 menit">1 menit</option>
-                <option value="3 menit" selected>3 menit</option>
-                <option value="5 menit">5 menit</option>
-                <option value="10 menit">10 menit</option>
-              </select>
-            </div>
+            <div class="field"><label for="style">Gaya visual</label><select id="style"><option>3D Cartoon</option><option>Anime</option><option>Realistis</option><option>Doodle</option><option>Cinematic</option><option>Motion Graphics</option></select></div>
+            <div class="field"><label for="ratio">Rasio video</label><select id="ratio"><option value="16:9">16:9 — YouTube</option><option value="9:16">9:16 — Reels / TikTok</option><option value="1:1">1:1 — Instagram</option></select></div>
+            <div class="field"><label for="duration">Durasi target</label><select id="duration"><option value="30 detik">30 detik</option><option value="1 menit">1 menit</option><option value="3 menit" selected>3 menit</option><option value="5 menit">5 menit</option><option value="10 menit">10 menit</option></select></div>
           </div>
-          <div class="form-footer">
-            <span class="helper-text">✧ Hasil awal berupa konsep dan storyboard yang bisa kamu edit.</span>
-            <button class="primary-button" type="submit">Buat konsep video <span>→</span></button>
+          <div class="form-grid second-row">
+            <div class="field"><label for="tone">Nuansa cerita</label><select id="tone"><option value="Menarik dan informatif">Menarik dan informatif</option><option value="Dramatis dan sinematik">Dramatis dan sinematik</option><option value="Ceria dan ringan">Ceria dan ringan</option><option value="Inspiratif">Inspiratif</option></select></div>
+            <div class="field"><label for="audience">Target penonton</label><select id="audience"><option value="Umum">Umum</option><option value="Anak-anak">Anak-anak</option><option value="Remaja">Remaja</option><option value="Dewasa">Dewasa</option></select></div>
+            <div class="field"><label for="language">Bahasa narasi</label><select id="language"><option>Bahasa Indonesia</option><option>English</option></select></div>
           </div>
+          <div class="form-footer"><span class="helper-text">✧ Hasil bisa diedit dan disimpan di browser ini.</span><button class="primary-button" type="submit">Susun naskah & storyboard <span>→</span></button></div>
         </form>
-        <div class="result-panel" id="resultPanel" hidden aria-live="polite">
-          <div class="result-head"><div><div class="eyebrow">KONSEP VIDEO</div><h3 id="resultTitle">Storyboard kamu siap</h3></div><button class="text-button" id="copyResult" type="button">Salin konsep ⧉</button></div>
-          <div id="resultMeta" class="result-meta"></div>
-          <div id="storyboard" class="storyboard"></div>
-          <p class="demo-note">Catatan: ini adalah generator konsep demo. Pembuatan video AI, voice-over, dan ekspor MP4 akan dihubungkan ke layanan backend pada tahap berikutnya.</p>
-        </div>
+      </section>
+
+      <section class="result-panel" id="hasil" hidden aria-live="polite">
+        <div class="section-heading result-heading"><div><div class="eyebrow">LANGKAH 02 · HASIL KONSEP</div><h2 id="resultTitle">Proyek videomu</h2></div><div class="result-actions"><button class="secondary-button" id="saveProject" type="button">Simpan proyek</button><button class="secondary-button" id="downloadProject" type="button">Unduh JSON ↓</button></div></div>
+        <div id="resultMeta" class="result-meta"></div>
+        <div class="tabs" role="tablist" aria-label="Jenis hasil"><button class="tab active" data-tab="script" role="tab" aria-selected="true">Naskah</button><button class="tab" data-tab="scenes" role="tab" aria-selected="false">Storyboard</button><button class="tab" data-tab="prompts" role="tab" aria-selected="false">Prompt visual</button><button class="tab" data-tab="voice" role="tab" aria-selected="false">Voice-over</button></div>
+        <div class="tab-content" id="tab-script"><div class="panel-toolbar"><span>Naskah video · bisa diedit</span><button class="text-button" data-copy="scriptText" type="button">Salin naskah ⧉</button></div><textarea id="scriptText" class="editable-output" rows="12" aria-label="Naskah video"></textarea></div>
+        <div class="tab-content" id="tab-scenes" hidden><div class="panel-toolbar"><span>Urutan adegan · bisa diedit</span><button class="text-button" id="copyScenes" type="button">Salin storyboard ⧉</button></div><div class="storyboard" id="storyboard"></div></div>
+        <div class="tab-content" id="tab-prompts" hidden><div class="panel-toolbar"><span>Prompt gambar untuk tiap adegan</span><button class="text-button" id="copyPrompts" type="button">Salin semua prompt ⧉</button></div><div class="prompt-list" id="promptList"></div></div>
+        <div class="tab-content" id="tab-voice" hidden><div class="panel-toolbar"><span>Naskah narasi untuk voice-over</span><div><button class="text-button" id="playVoice" type="button">▶ Dengarkan</button> <button class="text-button" id="stopVoice" type="button">■ Hentikan</button></div></div><textarea id="voiceText" class="editable-output" rows="10" aria-label="Naskah voice-over"></textarea><p class="demo-note">Pratinjau suara memakai fitur text-to-speech bawaan browser jika tersedia. Belum menghasilkan file audio MP3.</p></div>
+        <div class="result-bottom"><button class="secondary-button" id="downloadText" type="button">Unduh naskah (.txt)</button><span class="demo-note">Konsep dibuat di browser. Integrasi model AI dan rendering video memerlukan backend serta API provider.</span></div>
       </section>
 
       <section class="templates-section" id="template">
-        <div class="section-heading"><div><div class="eyebrow">INSPIRASI</div><h2>Mulai dari template</h2></div><a class="subtle-link" href="#buat-video">Lihat semua <span>→</span></a></div>
+        <div class="section-heading"><div><div class="eyebrow">INSPIRASI</div><h2>Mulai dari template</h2></div></div>
         <div class="template-grid">
           <button class="template-card template-purple" data-prompt="Kisah inspiratif tentang seseorang yang berjuang meraih impiannya"><span class="template-tag">STORYTELLING</span><span class="template-visual">✦</span><strong>Kisah inspiratif</strong><small>Cerita yang menyentuh hati</small></button>
           <button class="template-card template-blue" data-prompt="Fakta menarik tentang luar angkasa dan misteri alam semesta"><span class="template-tag">EDUKASI</span><span class="template-visual">◉</span><strong>Fakta menarik</strong><small>Belajar dengan cara seru</small></button>
           <button class="template-card template-orange" data-prompt="Promosi produk dengan visual menarik dan ajakan untuk membeli"><span class="template-tag">PROMOSI</span><span class="template-visual">✧</span><strong>Promosi produk</strong><small>Kenalkan produk unggulanmu</small></button>
         </div>
       </section>
-      <footer id="bantuan">© 2026 KreasiAI Studio <span>•</span> Dibuat untuk ide-ide hebat.</footer>
+
+      <section class="roadmap" id="roadmap"><div class="eyebrow">TAHAP PENGEMBANGAN</div><h2>Menuju studio video AI lengkap</h2><div class="roadmap-grid"><div><span class="roadmap-number">01</span><b>Workspace kreatif</b><small>Konsep, naskah, storyboard, prompt visual.</small><span class="roadmap-status done">Prototype tersedia</span></div><div><span class="roadmap-number">02</span><b>Mesin AI</b><small>Integrasi AI script dan image generation.</small><span class="roadmap-status">Tahap berikutnya</span></div><div><span class="roadmap-number">03</span><b>Audio & video</b><small>Voice-over, subtitle, timeline, ekspor MP4.</small><span class="roadmap-status">Direncanakan</span></div></div></section>
+      <footer>© 2026 KreasiAI Studio <span>•</span> Dibuat untuk ide-ide hebat.</footer>
     </main>
   </div>
   <script src="app.js"></script>
