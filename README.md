@@ -49,3 +49,18 @@ Penting: backend ini menghasilkan draft berbasis template lokal, **bukan konten 
 - `backend/server.js` — server HTTP dan endpoint demo tanpa dependency.
 - `backend/package.json` — perintah menjalankan backend.
 - `backend/.env.example` — contoh konfigurasi non-rahasia.
+
+
+## Deploy online gratis dengan Render
+
+Repositori ini sudah memiliki `render.yaml` untuk menyiapkan Web Service Node.js.
+
+1. Buka https://dashboard.render.com/register dan buat akun atau masuk.
+2. Hubungkan akun GitHub saat diminta.
+3. Di Render pilih **New + → Blueprint**.
+4. Pilih repositori `bimairhanudin58-png/kreasiai-studio` dan branch `main`.
+5. Render akan membaca `render.yaml`. Periksa bahwa layanan bernama `kreasiai-studio` menggunakan paket **Free**, lalu pilih **Apply** atau **Deploy Blueprint**.
+6. Tunggu proses deploy selesai. Buka URL `https://kreasiai-studio.onrender.com` jika Render memberikan nama layanan tersebut; jika nama URL berbeda, gunakan URL yang tampil di dashboard Render.
+7. Tes endpoint status dengan menambahkan `/api/health` pada URL layanan. Hasil yang benar memuat `"ok": true` dan `"mode": "demo"`.
+
+Tidak perlu API key dan tidak perlu mengisi Environment Variables. Layanan gratis Render dapat tidur setelah 15 menit tanpa aktivitas, sehingga pembukaan pertama setelah lama tidak digunakan bisa memerlukan waktu sekitar satu menit.
