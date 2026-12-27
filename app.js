@@ -56,11 +56,78 @@ function renderProject(project) {
     <article class="prompt-item"><b>ADEGAN 0${scene.number} · ${safe(scene.title)}</b><p>${safe(scene.visualPrompt)}</p></article>`).join("");
   resultPanel.hidden = false;
 }
-form.addEventListener("submit", (event) => {
+async function makeProjectWithBackend() {
+  const localProject = makeProject();
+  // Saat frontend dijalankan lewat backend Node.js, gunakan endpoint demo.
+  // Jika dibuka langsung sebagai file lokal atau server API tidak tersedia,
+  // tetap gunakan generator lokal agar prototype tidak rusak.
+  if (location.protocol === "file:") return localProject;
+
+  const payload = {
+    topic: ideaInput.value.trim(),
+    style: document.querySelector("#style").value,
+    ratio: document.querySelector("#ratio").value,
+    duration: document.querySelector("#duration").value,
+    tone: document.querySelector("#tone").value,
+    audience: document.querySelector("#audience").value,
+    language: document.querySelector("#language").value
+  };
+
+  try {
+    const [scriptResponse, storyboardResponse] = await Promise.all([
+      fetch("/api/generate/script", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify(payload)
+      }),
+      fetch("/api/generate/storyboard", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify(payload)
+      })
+    ]);
+    if (!scriptResponse.ok || !storyboardResponse.ok) throw new Error("API demo tidak tersedia.");
+    const scriptData = await scriptResponse.json();
+    const storyboardData = await storyboardResponse.json();
+    return {
+      ...localProject,
+      script: scriptData.script,
+      voiceover: scriptData.voiceover,
+      scenes: storyboardData.scenes,
+      generationMode: "demo",
+      generationNotice: scriptData.notice
+    };
+  } catch (error) {
+    console.warn("Backend demo tidak terhubung; memakai generator lokal.", error);
+    return localProject;
+  }
+}
+
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!ideaInput.value.trim()) return;
-  renderProject(makeProject());
-  resultPanel.scrollIntoView({behavior:"smooth",block:"start"});
+  const submitButton = form.querySelector('button[type="submit"]');
+  const originalLabel = submitButton.textContent;
+  submitButton.disabled = true;
+  submitButton.textContent = "Menyusun draft...";
+  try {
+    const project = await makeProjectWithBackend();
+    renderProject(project);
+    if (project.generationMode === "demo") {
+      const note = document.querySelector(".result-heading");
+      if (note && !document.querySelector("#demoModeNotice")) {
+        const info = document.createElement("p");
+        info.id = "demoModeNotice";
+        info.className = "demo-note";
+        info.textContent = project.generationNotice || "Mode demo aktif: draft dibuat dengan template, bukan model AI.";
+        note.insertAdjacentElement("afterend", info);
+      }
+    }
+    resultPanel.scrollIntoView({behavior:"smooth",block:"start"});
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = originalLabel;
+  }
 });
 
 document.querySelectorAll(".tab").forEach((tab) => tab.addEventListener("click", () => {
