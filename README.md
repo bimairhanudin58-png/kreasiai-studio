@@ -36,7 +36,7 @@ Endpoint yang tersedia:
 - File rahasia lokal seperti `.env` diabaikan oleh Git.
 
 ## Batasan mode demo
-Penting: backend ini menghasilkan draft berbasis template lokal, **bukan konten dari model AI**. Belum ada pembuatan gambar/video, file audio MP3, subtitle otomatis, timeline editing, rendering MP4, akun pengguna, database, kuota, atau pembayaran. Server demo belum menghubungkan form frontend ke endpoint API; frontend yang ada tetap berjalan dengan generator lokal.
+Penting: backend ini menghasilkan draft berbasis template lokal, **bukan konten dari model AI**. Belum ada pembuatan gambar/video, file audio MP3, subtitle otomatis, timeline editing, rendering MP4, akun pengguna, database, kuota, atau pembayaran. Jika aplikasi dijalankan melalui server Node.js, form frontend akan mencoba memakai endpoint backend demo. Jika backend tidak tersedia atau halaman dibuka langsung sebagai file lokal, aplikasi otomatis kembali ke generator lokal.
 
 ## Tahap berikutnya
 1. Hubungkan form frontend ke endpoint backend.
