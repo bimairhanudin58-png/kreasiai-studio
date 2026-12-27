@@ -1,8 +1,8 @@
 # KreasiAI Studio
 
-KreasiAI Studio adalah prototype workspace web AI Video Generator berbahasa Indonesia, responsif untuk HP dan laptop.
+KreasiAI Studio adalah prototype workspace AI Video Generator berbahasa Indonesia, responsif untuk HP dan laptop.
 
-## Fitur prototype saat ini
+## Fitur yang tersedia
 - Form konsep video: topik, gaya visual, rasio, durasi, nuansa, target penonton, dan bahasa.
 - Penyusun draft naskah dan storyboard enam bagian.
 - Editor narasi untuk setiap adegan.
@@ -10,26 +10,42 @@ KreasiAI Studio adalah prototype workspace web AI Video Generator berbahasa Indo
 - Tab naskah, storyboard, prompt visual, dan voice-over.
 - Pratinjau voice-over menggunakan text-to-speech bawaan browser (jika didukung).
 - Simpan proyek di localStorage browser.
-- Unduh proyek sebagai JSON atau naskah sebagai TXT.
-- Template ide dan layout responsif.
+- Unduh proyek sebagai JSON dan naskah sebagai TXT.
+- Backend Node.js tanpa dependency eksternal untuk endpoint demo.
+- API demo untuk draft naskah dan storyboard; tidak memerlukan API key.
 
-## Menjalankan
-1. Clone atau unduh repositori.
-2. Buka `index.html` di browser, atau gunakan Live Server.
-3. Semua fitur prototype berjalan di browser tanpa proses build.
+## Menjalankan frontend saja
+Buka `index.html` di browser atau gunakan Live Server. Fitur prototype berjalan langsung di browser.
 
-## Batasan yang perlu diketahui
-Ini masih prototype frontend. Draft naskah/storyboard dan prompt visual disusun oleh template lokal, **belum dihasilkan oleh model AI**. Prompt visual berupa teks, bukan gambar. Pratinjau suara browser bukan file audio MP3. Belum ada image/video generation, subtitle otomatis, timeline editing, rendering MP4, akun pengguna, database, kuota, atau pembayaran.
+## Menjalankan frontend + backend lokal
+Persyaratan: Node.js 20 atau lebih baru.
 
-## Tahap integrasi berikutnya
-1. Tentukan provider LLM untuk naskah dan storyboard.
-2. Bangun backend/API server agar API key tidak pernah diletakkan di browser.
-3. Tentukan provider image generation dan video generation.
-4. Tambahkan provider TTS Bahasa Indonesia dan penyimpanan audio.
-5. Tambahkan subtitle, timeline, rendering MP4, dan penyimpanan proyek.
-6. Tambahkan autentikasi, sistem kuota gratis, paket berbayar, dan payment gateway.
+1. Buka terminal pada folder repositori.
+2. Jalankan `cd backend`.
+3. Jalankan `npm start`.
+4. Buka `http://localhost:3000`.
+
+Endpoint yang tersedia:
+- `GET /api/health` — status server dan mode demo.
+- `POST /api/generate/script` — menerima JSON `{"topic":"Kisah Majapahit","style":"3D Cartoon","ratio":"16:9","duration":"3 menit"}`.
+- `POST /api/generate/storyboard` — menerima format input yang sama dan mengembalikan enam adegan.
+
+## Keamanan
+- Tidak ada API key yang dibutuhkan atau disimpan.
+- Jangan pernah memasukkan secret/API key ke file frontend atau mengunggahnya ke GitHub.
+- File rahasia lokal seperti `.env` diabaikan oleh Git.
+
+## Batasan mode demo
+Penting: backend ini menghasilkan draft berbasis template lokal, **bukan konten dari model AI**. Belum ada pembuatan gambar/video, file audio MP3, subtitle otomatis, timeline editing, rendering MP4, akun pengguna, database, kuota, atau pembayaran. Server demo belum menghubungkan form frontend ke endpoint API; frontend yang ada tetap berjalan dengan generator lokal.
+
+## Tahap berikutnya
+1. Hubungkan form frontend ke endpoint backend.
+2. Tambahkan database dan penyimpanan proyek.
+3. Integrasikan provider AI ketika API key tersedia, disimpan hanya di server.
+4. Tambahkan image/video generation, TTS, subtitle, timeline, dan ekspor MP4.
 
 ## Struktur
-- `index.html` — struktur halaman dan workspace.
-- `styles.css` — tampilan responsif.
-- `app.js` — logika prototype di browser.
+- `index.html`, `styles.css`, `app.js` — frontend prototype.
+- `backend/server.js` — server HTTP dan endpoint demo tanpa dependency.
+- `backend/package.json` — perintah menjalankan backend.
+- `backend/.env.example` — contoh konfigurasi non-rahasia.
