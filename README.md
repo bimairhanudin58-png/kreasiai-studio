@@ -18,7 +18,7 @@ KreasiAI Studio adalah prototype workspace AI Video Generator berbahasa Indonesi
 Buka `index.html` di browser atau gunakan Live Server. Fitur prototype berjalan langsung di browser.
 
 ## Menjalankan frontend + backend lokal
-Persyaratan: Node.js 20 atau lebih baru.
+Persyaratan: Node.js 22 atau lebih baru (gunakan versi LTS yang masih didukung).
 
 1. Buka terminal pada folder repositori.
 2. Jalankan `cd backend`.
